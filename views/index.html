@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Node Dashboard</title>
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+<h2>Software Projects</h2>
+<table class="table table-bordered">
+<thead>
+<tr><th>Name</th><th>Owner</th><th>Status</th><th>Budget</th></tr>
+</thead>
+<tbody id="data"></tbody>
+</table>
+
+<script>
+fetch('/projects')
+.then(res => res.json())
+.then(data => {
+  let tbody = document.getElementById('data');
+  data.forEach(p => {
+    tbody.innerHTML += `<tr>
+      <td>${p.name}</td>
+      <td>${p.owner}</td>
+      <td>${p.status}</td>
+      <td>${p.budget}</td>
+    </tr>`;
+  });
+});
+</script>
+</body>
+</html>

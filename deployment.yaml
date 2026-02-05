@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-dashboard-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: node-dashboard
+  template:
+    metadata:
+      labels:
+        app: node-dashboard
+    spec:
+      containers:
+      - name: node-dashboard
+        image: 4techcameroun/akwa2025:brice-v0
+        ports:
+        - containerPort: 3000
